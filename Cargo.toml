@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/app"]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["font-kit", "runtime_shaders"] }
+
+# Limit build artifacts on machines with limited storage.
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.dev.package."*"]
+debug = 0
+
+[profile.release]
+debug = 0
+lto = "thin"
+codegen-units = 4

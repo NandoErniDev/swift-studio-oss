@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible editor or preview problem
+title: '[Bug] '
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Native macOS
+        - Browser playground
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit and platform
+      placeholder: macOS or browser version, Swift Studio revision
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and minimal SwiftUI example
+      description: Do not include private code, personal data or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

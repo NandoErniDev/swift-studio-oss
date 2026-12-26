@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "theme": "light",
+  "state": [
+    {"name": "count", "kind": "Int", "initial": {"t": "int", "i": 3}},
+    {"name": "name", "kind": "String", "initial": {"t": "string", "s": "Alex"}},
+    {"name": "isOn", "kind": "Bool", "initial": {"t": "bool", "b": true}},
+    {"name": "level", "kind": "Double", "initial": {"t": "double", "d": 0.4}}
+  ],
+  "views": {
+    "FeatureCard": {
+      "name": "FeatureCard",
+      "params": [{"name": "title", "kind": "String"}, {"name": "detail", "kind": "String"}],
+      "state": [],
+      "body": {
+        "k": "hstack", "spacing": 8,
+        "mods": [
+          {"m": "padding", "all": 12},
+          {"m": "bg", "color": {"name": "gray", "opacity": 0.12}},
+          {"m": "corner", "r": 10}
+        ],
+        "children": [
+          {"k": "image", "system": "bolt.fill", "mods": [{"m": "fg", "color": {"name": "yellow"}}]},
+          {"k": "vstack", "align": "leading", "spacing": 2, "children": [
+            {"k": "text", "value": {"parts": [{"e": {"k": "ref", "name": "title"}}]}, "mods": [{"m": "bold"}]},
+            {"k": "text", "value": {"parts": [{"e": {"k": "ref", "name": "detail"}}]}, "mods": [{"m": "font", "style": "caption"}]}
+          ]},
+          {"k": "spacer"}
+        ]
+      }
+    }
+  },
+  "root": {
+    "k": "scroll",
+    "children": [
+      {
+        "k": "vstack", "align": "leading", "spacing": 16,
+        "mods": [{"m": "padding", "all": 20}],
+        "children": [
+          {"k": "text", "value": {"parts": [{"lit": "Swift Studio"}]}, "mods": [{"m": "font", "style": "largeTitle"}, {"m": "bold"}]},
+          {"k": "text", "value": {"parts": [{"lit": "Hello, "}, {"e": {"k": "ref", "name": "name"}}]}, "mods": [{"m": "font", "style": "body"}]},
+          {"k": "hstack", "spacing": 12, "children": [
+            {"k": "button", "value": {"parts": [{"lit": "Tap me"}]},
+             "actions": [{"k": "set", "target": "count", "op": "+=", "expr": {"k": "lit", "v": {"t": "int", "i": 1}}}],
+             "mods": [{"m": "padding", "all": 10}, {"m": "bg", "color": {"name": "blue"}}, {"m": "fg", "color": {"name": "white"}}, {"m": "corner", "r": 8}]},
+            {"k": "button", "value": {"parts": [{"lit": "Reset"}]},
+             "actions": [{"k": "set", "target": "count", "op": "=", "expr": {"k": "lit", "v": {"t": "int", "i": 0}}}]}
+          ]},
+          {"k": "if",
+           "cond": {"k": "cmp", "op": ">", "l": {"k": "ref", "name": "count"}, "r": {"k": "lit", "v": {"t": "int", "i": 0}}},
+           "then": [{"k": "text", "value": {"parts": [{"lit": "Tapped "}, {"e": {"k": "ref", "name": "count"}}, {"lit": " times"}]}}],
+           "otherwise": [{"k": "text", "value": {"parts": [{"lit": "Not tapped yet"}]}}]},
+          {"k": "textfield", "prompt": {"parts": [{"lit": "Your name"}]}, "binding": "name",
+           "mods": [{"m": "padding", "all": 8}, {"m": "bg", "color": {"name": "gray", "opacity": 0.15}}, {"m": "corner", "r": 6}]},
+          {"k": "toggle", "value": {"parts": [{"lit": "Enabled"}]}, "binding": "isOn"},
+          {"k": "slider", "binding": "level", "minValue": 0, "maxValue": 1},
+          {"k": "progress", "expr": {"k": "ref", "name": "level"}},
+          {"k": "custom", "name": "FeatureCard", "args": {"title": {"k": "lit", "v": {"t": "string", "s": "Live preview"}}, "detail": {"k": "lit", "v": {"t": "string", "s": "On"}}}}
+        ]
+      }
+    ]
+  }
+}

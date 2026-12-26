@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "titel": "Der Process",
+    "autor": {
+      "name": "Franz Kafka",
+      "land": "AT"
+    },
+    "jahr": 1925,
+    "preis": 12.9,
+    "erschienen": "2024-03-01",
+    "kapitel": [
+      "Verhaftung",
+      "Prozess",
+      "Urteil"
+    ],
+    "favorit": true
+  },
+  {
+    "id": 2,
+    "titel": "Siddhartha",
+    "autor": {
+      "name": "Hermann Hesse",
+      "land": "CH"
+    },
+    "jahr": 1922,
+    "preis": 9.5,
+    "erschienen": "2023-11-14",
+    "kapitel": [
+      "Brahmane",
+      "Samana",
+      "Fluss"
+    ],
+    "favorit": false
+  },
+  {
+    "id": 3,
+    "titel": "Homo Faber",
+    "autor": {
+      "name": "Max Frisch",
+      "land": "CH"
+    },
+    "jahr": 1957,
+    "preis": 14.0,
+    "erschienen": "2025-01-20",
+    "kapitel": [
+      "Reise",
+      "Laura",
+      "Bericht"
+    ],
+    "favorit": false
+  },
+  {
+    "id": 4,
+    "titel": "Die Verwandlung",
+    "autor": {
+      "name": "Franz Kafka",
+      "land": "AT"
+    },
+    "jahr": 1915,
+    "preis": 7.5,
+    "erschienen": "2022-06-01",
+    "kapitel": [
+      "Erwachen",
+      "Familie"
+    ],
+    "favorit": true
+  },
+  {
+    "id": 5,
+    "titel": "Wilhelm Tell",
+    "autor": {
+      "name": "Friedrich Schiller",
+      "land": "DE"
+    },
+    "jahr": 1804,
+    "preis": 11.0,
+    "erschienen": "2024-09-05",
+    "kapitel": [
+      "Rütli",
+      "Apfelschuss",
+      "Befreiung"
+    ],
+    "favorit": false
+  }
+]

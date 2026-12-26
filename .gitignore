@@ -1,0 +1,25 @@
+/target
+**/.build/
+.swiftpm/
+dist/
+*.app/Contents/MacOS/*.dSYM
+.DS_Store
+*.png
+!docs/img/*.png
+!web/icons/*.png
+
+# Sitzung: Layout pro Projekt
+.swiftstudio/
+
+# Local credentials, signing files and IDE state
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.xcuserstate
+xcuserdata/

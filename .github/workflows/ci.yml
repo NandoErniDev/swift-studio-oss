@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          for file in web/js/*.js web/sw.js; do node --check "$file"; done
+      - name: Run regression tests
+        run: node --test web/tests/smoke.test.cjs
+  native:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain details
+        run: |
+          xcodebuild -version
+          swift --version
+          rustc --version
+          cargo --version
+      - name: Build Swift preview library
+        run: swift build --package-path swift/PreviewHost -c release
+      - name: Test Rust workspace
+        run: cargo test --locked --workspace
